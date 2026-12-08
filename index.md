@@ -76,7 +76,7 @@ Installing from source through GitHub also works:
 ``` r
 
 # install.packages("remotes")
-remotes::install_github("gflab/clinstats")
+remotes::install_github("fenggaolab/clinstats")
 ```
 
 R 4.1 or later is required.
@@ -85,12 +85,12 @@ R 4.1 or later is required.
 
 | Area | Functions |
 |----|----|
-| Discrimination | [`roc_summary()`](https://gflab.github.io/clinstats/reference/roc_summary.md), [`odds_ratio()`](https://gflab.github.io/clinstats/reference/odds_ratio.md) |
-| Regression tables | [`cox_table()`](https://gflab.github.io/clinstats/reference/cox_table.md), [`logistic_table()`](https://gflab.github.io/clinstats/reference/cox_table.md), [`evaluate_model()`](https://gflab.github.io/clinstats/reference/evaluate_model.md) |
-| Survival analysis | [`survival_cutoff()`](https://gflab.github.io/clinstats/reference/survival_cutoff.md), [`survival_response()`](https://gflab.github.io/clinstats/reference/survival_response.md), [`resample_cox()`](https://gflab.github.io/clinstats/reference/resample_cox.md) |
-| Expression data | [`clean_expression()`](https://gflab.github.io/clinstats/reference/clean_expression.md), [`oncotype_crc()`](https://gflab.github.io/clinstats/reference/oncotype_crc.md) |
-| TCGA clinical data | [`tcga_clinical()`](https://gflab.github.io/clinstats/reference/tcga_clinical.md) |
-| Reporting | [`copy_report_template()`](https://gflab.github.io/clinstats/reference/copy_report_template.md) |
+| Discrimination | [`roc_summary()`](https://fenggaolab.github.io/clinstats/reference/roc_summary.md), [`odds_ratio()`](https://fenggaolab.github.io/clinstats/reference/odds_ratio.md) |
+| Regression tables | [`cox_table()`](https://fenggaolab.github.io/clinstats/reference/cox_table.md), [`logistic_table()`](https://fenggaolab.github.io/clinstats/reference/cox_table.md), [`evaluate_model()`](https://fenggaolab.github.io/clinstats/reference/evaluate_model.md) |
+| Survival analysis | [`survival_cutoff()`](https://fenggaolab.github.io/clinstats/reference/survival_cutoff.md), [`survival_response()`](https://fenggaolab.github.io/clinstats/reference/survival_response.md), [`resample_cox()`](https://fenggaolab.github.io/clinstats/reference/resample_cox.md) |
+| Expression data | [`clean_expression()`](https://fenggaolab.github.io/clinstats/reference/clean_expression.md), [`oncotype_crc()`](https://fenggaolab.github.io/clinstats/reference/oncotype_crc.md) |
+| TCGA clinical data | [`tcga_clinical()`](https://fenggaolab.github.io/clinstats/reference/tcga_clinical.md) |
+| Reporting | [`copy_report_template()`](https://fenggaolab.github.io/clinstats/reference/copy_report_template.md) |
 
 ## Quick start
 
@@ -109,7 +109,7 @@ roc_summary(marker, clin_crc$rfs.event)
 odds_ratio(marker, clin_crc$rfs.event)
 ```
 
-[`roc_summary()`](https://gflab.github.io/clinstats/reference/roc_summary.md)
+[`roc_summary()`](https://fenggaolab.github.io/clinstats/reference/roc_summary.md)
 returns the area under the curve, its confidence interval, the optimal
 operating point, and the sensitivity and specificity at that point.
 `direction = "auto"` lets `pROC` choose the orientation from the data,
@@ -118,9 +118,9 @@ advance.
 
 ### Regression tables
 
-[`cox_table()`](https://gflab.github.io/clinstats/reference/cox_table.md)
+[`cox_table()`](https://fenggaolab.github.io/clinstats/reference/cox_table.md)
 and
-[`logistic_table()`](https://gflab.github.io/clinstats/reference/cox_table.md)
+[`logistic_table()`](https://fenggaolab.github.io/clinstats/reference/cox_table.md)
 fit every variable on its own, fit one multivariable model, and return
 both sets of estimates in a single table. Numeric variables contribute
 one row; factors contribute one row per level against the reference
@@ -159,7 +159,7 @@ cleaned <- clean_expression(expression)     # samples in rows, genes in columns
 oncotype_crc(cleaned)                       # composes directly
 ```
 
-[`clean_expression()`](https://gflab.github.io/clinstats/reference/clean_expression.md)
+[`clean_expression()`](https://fenggaolab.github.io/clinstats/reference/clean_expression.md)
 drops unusable columns, expands `" /// "` multi-mappings, optionally
 maps identifiers with `org.Hs.eg.db`, and collapses duplicated gene
 columns to the probe with the largest median absolute deviation.
@@ -184,7 +184,7 @@ dim(clin_crc)          # 2816 x 25
 table(clin_crc$dataset)
 ```
 
-[`?clin_crc`](https://gflab.github.io/clinstats/reference/clin_crc.md)
+[`?clin_crc`](https://fenggaolab.github.io/clinstats/reference/clin_crc.md)
 documents the column layout; `data-raw/README.md` records the source of
 each cohort and the SHA-256 of each released object. Biological and
 clinical conclusions drawn from these datasets remain the responsibility
@@ -192,7 +192,7 @@ of the analyst.
 
 ## Analysis report template
 
-[`copy_report_template()`](https://gflab.github.io/clinstats/reference/copy_report_template.md)
+[`copy_report_template()`](https://fenggaolab.github.io/clinstats/reference/copy_report_template.md)
 writes a Quarto document into the current project, with settings for
 HTML and PDF output and example chunks that use the bundled datasets.
 
@@ -210,17 +210,17 @@ than several overlapping ones.
 
 | Old | New |
 |----|----|
-| `calc_logit()` | [`roc_summary()`](https://gflab.github.io/clinstats/reference/roc_summary.md) |
-| `calc_or()` | [`odds_ratio()`](https://gflab.github.io/clinstats/reference/odds_ratio.md) |
-| `factor_analysis_cox()` | [`cox_table()`](https://gflab.github.io/clinstats/reference/cox_table.md) |
-| `factor_analysis_logit()` | [`logistic_table()`](https://gflab.github.io/clinstats/reference/cox_table.md) |
-| `eval_logit()` | [`evaluate_model()`](https://gflab.github.io/clinstats/reference/evaluate_model.md) |
-| `calc_cutoff_survivalroc()` | [`survival_cutoff()`](https://gflab.github.io/clinstats/reference/survival_cutoff.md) |
-| `calc_resamp_cox()` | [`resample_cox()`](https://gflab.github.io/clinstats/reference/resample_cox.md) |
-| `clean_dat()` | [`clean_expression()`](https://gflab.github.io/clinstats/reference/clean_expression.md) |
-| `calc_oncotypedx_crc()` | [`oncotype_crc()`](https://gflab.github.io/clinstats/reference/oncotype_crc.md) |
-| `extract_tcga_clinical()` | [`tcga_clinical()`](https://gflab.github.io/clinstats/reference/tcga_clinical.md) |
-| `get_survival()` | [`survival_response()`](https://gflab.github.io/clinstats/reference/survival_response.md) |
+| `calc_logit()` | [`roc_summary()`](https://fenggaolab.github.io/clinstats/reference/roc_summary.md) |
+| `calc_or()` | [`odds_ratio()`](https://fenggaolab.github.io/clinstats/reference/odds_ratio.md) |
+| `factor_analysis_cox()` | [`cox_table()`](https://fenggaolab.github.io/clinstats/reference/cox_table.md) |
+| `factor_analysis_logit()` | [`logistic_table()`](https://fenggaolab.github.io/clinstats/reference/cox_table.md) |
+| `eval_logit()` | [`evaluate_model()`](https://fenggaolab.github.io/clinstats/reference/evaluate_model.md) |
+| `calc_cutoff_survivalroc()` | [`survival_cutoff()`](https://fenggaolab.github.io/clinstats/reference/survival_cutoff.md) |
+| `calc_resamp_cox()` | [`resample_cox()`](https://fenggaolab.github.io/clinstats/reference/resample_cox.md) |
+| `clean_dat()` | [`clean_expression()`](https://fenggaolab.github.io/clinstats/reference/clean_expression.md) |
+| `calc_oncotypedx_crc()` | [`oncotype_crc()`](https://fenggaolab.github.io/clinstats/reference/oncotype_crc.md) |
+| `extract_tcga_clinical()` | [`tcga_clinical()`](https://fenggaolab.github.io/clinstats/reference/tcga_clinical.md) |
+| `get_survival()` | [`survival_response()`](https://fenggaolab.github.io/clinstats/reference/survival_response.md) |
 | `clin_crc`, `clin_crc_gf`, `clin_crc_cell` | same names |
 
 Changes to expect when migrating:
@@ -230,10 +230,10 @@ Changes to expect when migrating:
 - **Regression tables include every variable by default.** Use
   `multivariable = "significant"` to reproduce the previous
   univariable-screening rule.
-- **[`survival_cutoff()`](https://gflab.github.io/clinstats/reference/survival_cutoff.md)
+- **[`survival_cutoff()`](https://fenggaolab.github.io/clinstats/reference/survival_cutoff.md)
   computes the Kaplan-Meier Youden index** with the `survival` package,
   so the long-unmaintained `survivalROC` is no longer a dependency.
-- **[`resample_cox()`](https://gflab.github.io/clinstats/reference/resample_cox.md)
+- **[`resample_cox()`](https://fenggaolab.github.io/clinstats/reference/resample_cox.md)
   reports per-marker selection frequencies** instead of a raw p-value
   matrix, and follows the `future` parallel plan.
 - **`init_R()` and `update_all()` were removed.** A library should not
@@ -241,8 +241,8 @@ Changes to expect when migrating:
 
 ## Related packages
 
-[gfplot](https://github.com/gflab/gfplot) produces the figures that go
-with these analyses — Kaplan-Meier curves with hazard ratios, ROC
+[gfplot](https://github.com/fenggaolab/gfplot) produces the figures that
+go with these analyses — Kaplan-Meier curves with hazard ratios, ROC
 curves, risk score distributions — in the lab house style. The two
 packages share the same datasets, so `clinstats` results feed directly
 into `gfplot` figures.
@@ -260,12 +260,12 @@ available as a tag, so a specific state can be pinned.
 ## Getting help
 
 Bug reports and feature requests are welcome through [GitHub
-Issues](https://github.com/gflab/clinstats/issues). Reference
+Issues](https://github.com/fenggaolab/clinstats/issues). Reference
 documentation for every function is on the [package
-site](https://gflab.github.io/clinstats/).
+site](https://fenggaolab.github.io/clinstats/).
 
 ## License
 
 Apache License 2.0. See
-[LICENSE.md](https://gflab.github.io/clinstats/LICENSE.md). Copyright
-2026 FengGao Lab contributors.
+[LICENSE.md](https://fenggaolab.github.io/clinstats/LICENSE.md).
+Copyright 2026 FengGao Lab contributors.

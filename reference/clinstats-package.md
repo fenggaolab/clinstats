@@ -12,9 +12,9 @@ analysis report template.
 
 Useful links:
 
-- <https://github.com/gflab/clinstats>
+- <https://github.com/fenggaolab/clinstats>
 
-- Report bugs at <https://github.com/gflab/clinstats/issues>
+- Report bugs at <https://github.com/fenggaolab/clinstats/issues>
 
 ## Author
 

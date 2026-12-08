@@ -34,9 +34,9 @@ repository. See the dataset help page for the column layout.
 
 ## Regression tables
 
-[`logistic_table()`](https://gflab.github.io/clinstats/reference/cox_table.md)
+[`logistic_table()`](https://fenggaolab.github.io/clinstats/reference/cox_table.md)
 and
-[`cox_table()`](https://gflab.github.io/clinstats/reference/cox_table.md)
+[`cox_table()`](https://fenggaolab.github.io/clinstats/reference/cox_table.md)
 fit every variable on its own, fit one multivariable model, and return a
 single table with both sets of estimates.
 
@@ -88,10 +88,10 @@ below 0.05 enter the model.
 
 ## Marker evaluation
 
-[`roc_summary()`](https://gflab.github.io/clinstats/reference/roc_summary.md)
+[`roc_summary()`](https://fenggaolab.github.io/clinstats/reference/roc_summary.md)
 reports the area under the curve together with the optimal operating
 point, and
-[`odds_ratio()`](https://gflab.github.io/clinstats/reference/odds_ratio.md)
+[`odds_ratio()`](https://fenggaolab.github.io/clinstats/reference/odds_ratio.md)
 reports the odds ratio for the high group at the Youden-optimal
 threshold.
 
@@ -112,7 +112,7 @@ odds_ratio(marker, clin_crc$rfs.event)
 ```
 
 For a survival endpoint,
-[`survival_cutoff()`](https://gflab.github.io/clinstats/reference/survival_cutoff.md)
+[`survival_cutoff()`](https://fenggaolab.github.io/clinstats/reference/survival_cutoff.md)
 estimates the Kaplan-Meier Youden index over a grid of candidate cut
 points and returns the best one.
 
@@ -132,7 +132,7 @@ survival_cutoff(
 
 ## Expression data
 
-[`clean_expression()`](https://gflab.github.io/clinstats/reference/clean_expression.md)
+[`clean_expression()`](https://fenggaolab.github.io/clinstats/reference/clean_expression.md)
 prepares an expression matrix: it drops unusable columns, expands
 `" /// "` multi-mappings, optionally maps identifiers with
 `org.Hs.eg.db`, and collapses duplicated gene columns to the probe with
@@ -155,10 +155,10 @@ clean_expression(expr)
 #> [6,]  1.148411606 -0.05260191  0.7377763  0.7377763
 ```
 
-[`oncotype_crc()`](https://gflab.github.io/clinstats/reference/oncotype_crc.md)
+[`oncotype_crc()`](https://fenggaolab.github.io/clinstats/reference/oncotype_crc.md)
 computes the Oncotype DX colon cancer recurrence score from the
 published panel. It expects the same orientation as
-[`clean_expression()`](https://gflab.github.io/clinstats/reference/clean_expression.md)
+[`clean_expression()`](https://fenggaolab.github.io/clinstats/reference/clean_expression.md)
 — samples in rows and genes in columns — so the two chain directly:
 
 ``` r

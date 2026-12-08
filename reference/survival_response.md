@@ -13,7 +13,7 @@ survival_response(data, type = c("rfs", "os", "dfs"))
 - data:
 
   Data frame such as the included
-  [clin_crc](https://gflab.github.io/clinstats/reference/clin_crc.md)
+  [clin_crc](https://fenggaolab.github.io/clinstats/reference/clin_crc.md)
   dataset.
 
 - type:

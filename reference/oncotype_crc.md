@@ -20,7 +20,7 @@ oncotype_crc(expression, gene_axis = c("columns", "rows"))
 
   Axis that holds the gene symbols. `"columns"` (the default) expects
   samples in rows, which is the orientation returned by
-  [`clean_expression()`](https://gflab.github.io/clinstats/reference/clean_expression.md)
+  [`clean_expression()`](https://fenggaolab.github.io/clinstats/reference/clean_expression.md)
   and the convention inherited from `gaofenglib`; the two functions
   therefore compose directly. Use `"rows"` for matrices with genes in
   rows and samples in columns.

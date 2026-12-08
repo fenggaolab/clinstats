@@ -71,7 +71,7 @@ that threshold.
 
 ## See also
 
-[`odds_ratio()`](https://gflab.github.io/clinstats/reference/odds_ratio.md)
+[`odds_ratio()`](https://fenggaolab.github.io/clinstats/reference/odds_ratio.md)
 for the odds ratio at the optimal threshold.
 
 ## Examples

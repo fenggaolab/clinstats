@@ -2,7 +2,7 @@
 
 ## clinstats 0.1.2
 
-- [`evaluate_model()`](https://gflab.github.io/clinstats/reference/evaluate_model.md)
+- [`evaluate_model()`](https://fenggaolab.github.io/clinstats/reference/evaluate_model.md)
   reported `1 - AUC`. The ROC curves were built with `direction = ">"`,
   but pROC defines `"<"` as “observations are positive when they are
   greater than or equal to the threshold”, which is the convention a
@@ -21,14 +21,14 @@
 - One orientation for every expression-matrix function: **samples in
   rows, genes in columns**, which is the convention inherited from
   `gaofenglib`. In 0.1.0
-  [`clean_expression()`](https://gflab.github.io/clinstats/reference/clean_expression.md)
+  [`clean_expression()`](https://fenggaolab.github.io/clinstats/reference/clean_expression.md)
   returned samples in rows while
-  [`oncotype_crc()`](https://gflab.github.io/clinstats/reference/oncotype_crc.md)
+  [`oncotype_crc()`](https://fenggaolab.github.io/clinstats/reference/oncotype_crc.md)
   required genes in rows, so the two could not be chained without a
   manual transpose.
-- [`oncotype_crc()`](https://gflab.github.io/clinstats/reference/oncotype_crc.md)
+- [`oncotype_crc()`](https://fenggaolab.github.io/clinstats/reference/oncotype_crc.md)
   gains a `gene_axis` argument. The default `"columns"` matches
-  [`clean_expression()`](https://gflab.github.io/clinstats/reference/clean_expression.md)
+  [`clean_expression()`](https://fenggaolab.github.io/clinstats/reference/clean_expression.md)
   and composes with it directly; `"rows"` keeps the previous orientation
   available. Declaring the wrong axis now reports which argument to use
   instead of listing twelve missing genes.
@@ -39,41 +39,41 @@
   and curated colorectal cancer clinical datasets previously distributed
   as the separate `gaofenglib` and `curatedClinicalData` repositories.
 - Function redesign:
-  - [`roc_summary()`](https://gflab.github.io/clinstats/reference/roc_summary.md)
+  - [`roc_summary()`](https://fenggaolab.github.io/clinstats/reference/roc_summary.md)
     replaces `calc_logit()`, with tidy one-row output.
-  - [`odds_ratio()`](https://gflab.github.io/clinstats/reference/odds_ratio.md)
+  - [`odds_ratio()`](https://fenggaolab.github.io/clinstats/reference/odds_ratio.md)
     replaces `calc_or()`.
-  - [`cox_table()`](https://gflab.github.io/clinstats/reference/cox_table.md)
+  - [`cox_table()`](https://fenggaolab.github.io/clinstats/reference/cox_table.md)
     replaces `factor_analysis_cox()`.
-  - [`logistic_table()`](https://gflab.github.io/clinstats/reference/cox_table.md)
+  - [`logistic_table()`](https://fenggaolab.github.io/clinstats/reference/cox_table.md)
     replaces `factor_analysis_logit()`.
-  - [`evaluate_model()`](https://gflab.github.io/clinstats/reference/evaluate_model.md)
+  - [`evaluate_model()`](https://fenggaolab.github.io/clinstats/reference/evaluate_model.md)
     replaces `eval_logit()`, with train/test evaluation and a DeLong
     comparison between the two areas under the curve.
-  - [`survival_cutoff()`](https://gflab.github.io/clinstats/reference/survival_cutoff.md)
+  - [`survival_cutoff()`](https://fenggaolab.github.io/clinstats/reference/survival_cutoff.md)
     replaces `calc_cutoff_survivalroc()` and computes the Kaplan-Meier
     Youden cut point directly with
     [`survival::survfit()`](https://rdrr.io/pkg/survival/man/survfit.html)
     over a bounded quantile grid, so the long-unmaintained `survivalROC`
     package is no longer a dependency.
-  - [`resample_cox()`](https://gflab.github.io/clinstats/reference/resample_cox.md)
+  - [`resample_cox()`](https://fenggaolab.github.io/clinstats/reference/resample_cox.md)
     replaces `calc_resamp_cox()`, reports per-gene selection
     frequencies, and defaults to the sequential `future` plan.
-  - [`clean_expression()`](https://gflab.github.io/clinstats/reference/clean_expression.md)
+  - [`clean_expression()`](https://fenggaolab.github.io/clinstats/reference/clean_expression.md)
     replaces `clean_dat()`; gene identifier mapping is now an optional
     `org.Hs.eg.db` dependency.
-  - [`oncotype_crc()`](https://gflab.github.io/clinstats/reference/oncotype_crc.md)
+  - [`oncotype_crc()`](https://fenggaolab.github.io/clinstats/reference/oncotype_crc.md)
     replaces `calc_oncotypedx_crc()`.
-  - [`tcga_clinical()`](https://gflab.github.io/clinstats/reference/tcga_clinical.md)
+  - [`tcga_clinical()`](https://fenggaolab.github.io/clinstats/reference/tcga_clinical.md)
     replaces `extract_tcga_clinical()`.
-  - [`survival_response()`](https://gflab.github.io/clinstats/reference/survival_response.md)
+  - [`survival_response()`](https://fenggaolab.github.io/clinstats/reference/survival_response.md)
     replaces `get_survival()`.
 - Removed environment-mutating helpers `init_R()` and `update_all()`.
 - All exported functions return tibbles and validate their inputs with
   clear error messages.
-- [`cox_table()`](https://gflab.github.io/clinstats/reference/cox_table.md)
+- [`cox_table()`](https://fenggaolab.github.io/clinstats/reference/cox_table.md)
   and
-  [`logistic_table()`](https://gflab.github.io/clinstats/reference/cox_table.md)
+  [`logistic_table()`](https://fenggaolab.github.io/clinstats/reference/cox_table.md)
   include every requested variable in the multivariable model by
   default; `multivariable = "significant"` reproduces the previous
   univariable-screening rule of the original helpers.
