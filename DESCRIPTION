@@ -15,8 +15,8 @@ Description: Statistical utilities that recur in clinical and translational
     public repositories, a Quarto report template, and tidy data-frame
     output that is convenient for both interactive and programmatic use.
 License: Apache License (>= 2)
-URL: https://github.com/gflab/clinstats
-BugReports: https://github.com/gflab/clinstats/issues
+URL: https://github.com/fenggaolab/clinstats
+BugReports: https://github.com/fenggaolab/clinstats/issues
 Depends:
     R (>= 4.1)
 Imports:

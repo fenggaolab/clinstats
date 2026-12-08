@@ -17,8 +17,8 @@ analysis report template.
 \seealso{
 Useful links:
 \itemize{
-  \item \url{https://github.com/gflab/clinstats}
-  \item Report bugs at \url{https://github.com/gflab/clinstats/issues}
+  \item \url{https://github.com/fenggaolab/clinstats}
+  \item Report bugs at \url{https://github.com/fenggaolab/clinstats/issues}
 }
 
 }

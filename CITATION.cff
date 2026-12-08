@@ -7,7 +7,7 @@ title: "clinstats: Clinical Research Statistics Toolkit"
 version: 0.1.2
 date-released: "2026-09-16"
 license: Apache-2.0
-repository-code: "https://github.com/gflab/clinstats"
+repository-code: "https://github.com/fenggaolab/clinstats"
 abstract: >-
   Statistical utilities for clinical and translational research, including
   ROC summaries, odds ratios, Cox and logistic regression tables, survival

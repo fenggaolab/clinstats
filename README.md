@@ -1,11 +1,11 @@
 # clinstats
 
 <!-- badges: start -->
-[![R-CMD-check](https://github.com/gflab/clinstats/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/gflab/clinstats/actions/workflows/R-CMD-check.yaml)
-[![pkgdown](https://github.com/gflab/clinstats/actions/workflows/pkgdown.yaml/badge.svg)](https://gflab.github.io/clinstats/)
+[![R-CMD-check](https://github.com/fenggaolab/clinstats/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/fenggaolab/clinstats/actions/workflows/R-CMD-check.yaml)
+[![pkgdown](https://github.com/fenggaolab/clinstats/actions/workflows/pkgdown.yaml/badge.svg)](https://fenggaolab.github.io/clinstats/)
 [![r-universe version](https://gflab.r-universe.dev/clinstats/badges/version)](https://gflab.r-universe.dev/clinstats)
 [![r-universe status](https://gflab.r-universe.dev/clinstats/badges/checks)](https://gflab.r-universe.dev/clinstats)
-[![License: Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](https://github.com/gflab/clinstats/blob/main/LICENSE.md)
+[![License: Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](https://github.com/fenggaolab/clinstats/blob/main/LICENSE.md)
 <!-- badges: end -->
 
 Clinical research statistics, as tidy data. `clinstats` covers the analyses
@@ -77,7 +77,7 @@ Installing from source through GitHub also works:
 
 ```r
 # install.packages("remotes")
-remotes::install_github("gflab/clinstats")
+remotes::install_github("fenggaolab/clinstats")
 ```
 
 R 4.1 or later is required.
@@ -229,7 +229,7 @@ Changes to expect when migrating:
 
 ## Related packages
 
-[gfplot](https://github.com/gflab/gfplot) produces the figures that go with
+[gfplot](https://github.com/fenggaolab/gfplot) produces the figures that go with
 these analyses — Kaplan-Meier curves with hazard ratios, ROC curves, risk
 score distributions — in the lab house style. The two packages share the same
 datasets, so `clinstats` results feed directly into `gfplot` figures.
@@ -246,9 +246,9 @@ available as a tag, so a specific state can be pinned.
 ## Getting help
 
 Bug reports and feature requests are welcome through
-[GitHub Issues](https://github.com/gflab/clinstats/issues). Reference
+[GitHub Issues](https://github.com/fenggaolab/clinstats/issues). Reference
 documentation for every function is on the
-[package site](https://gflab.github.io/clinstats/).
+[package site](https://fenggaolab.github.io/clinstats/).
 
 ## License
 
