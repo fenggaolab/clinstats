@@ -60,14 +60,14 @@ migration table.
 ## Installation
 
 Prebuilt binaries for Linux, macOS, and Windows come from
-[r-universe](https://gflab.r-universe.dev/clinstats), so no compiler is
-needed:
+[r-universe](https://fenggaolab.r-universe.dev/clinstats), so no
+compiler is needed:
 
 ``` r
 
 install.packages(
   "clinstats",
-  repos = c(gflab = "https://gflab.r-universe.dev", CRAN = "https://cloud.r-project.org")
+  repos = c(fenggaolab = "https://fenggaolab.r-universe.dev", CRAN = "https://cloud.r-project.org")
 )
 ```
 
