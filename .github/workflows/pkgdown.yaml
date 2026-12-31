@@ -11,12 +11,14 @@ name: pkgdown
 permissions:
   contents: write
 
+concurrency:
+  group: pkgdown-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   pkgdown:
     runs-on: ubuntu-latest
     timeout-minutes: 25
-    concurrency:
-      group: pkgdown-${{ github.event_name != 'pull_request' || github.run_id }}
     env:
       GITHUB_PAT: ${{ secrets.GITHUB_TOKEN }}
     steps:
