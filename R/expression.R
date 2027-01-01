@@ -151,13 +151,23 @@ oncotype_crc <- function(expression, gene_axis = c("columns", "rows")) {
     sample_ids <- as.character(seq_len(ncol(x)))
   }
 
+  # Note: when score_reference is finite, the reference terms cancel
+  # algebraically in rs_score (0.15 - 0.30 + 0.15 == 0); samples where all
+  # five reference genes are missing/non-finite still yield NA (never NaN).
   mean_score <- function(genes) {
-    colMeans(x[genes, , drop = FALSE], na.rm = TRUE)
+    vals <- colMeans(x[genes, , drop = FALSE], na.rm = TRUE)
+    vals[!is.finite(vals)] <- NA_real_
+    vals
   }
   score_stroma <- mean_score(stroma)
   score_cell_cycle <- mean_score(cell_cycle)
   score_individual <- x[individual, ]
   score_reference <- mean_score(reference)
+  if (anyNA(score_reference)) {
+    cli::cli_warn(
+      "{sum(is.na(score_reference))} sample{?s} have no finite reference gene values; returning NA scores."
+    )
+  }
   corrected_stroma <- score_stroma - score_reference + 10
   corrected_cell_cycle <- score_cell_cycle - score_reference + 10
   corrected_individual <- score_individual - score_reference + 10

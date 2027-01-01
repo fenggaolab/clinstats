@@ -4,7 +4,14 @@
 \alias{odds_ratio}
 \title{Odds ratio for a marker with a binary outcome}
 \usage{
-odds_ratio(x, outcome, positive = NULL, cutoff = NULL, ci_level = 0.95)
+odds_ratio(
+  x,
+  outcome,
+  positive = NULL,
+  cutoff = NULL,
+  ci_level = 0.95,
+  direction = "auto"
+)
 }
 \arguments{
 \item{x}{Marker or factor to binarise. Continuous numeric values are split
@@ -21,17 +28,24 @@ event; numeric 0/1 vectors use 1 as the event. Any other coding requires
 \code{cutoff} form the high group.}
 
 \item{ci_level}{Confidence level for the AUC interval.}
+
+\item{direction}{Direction passed to \code{\link[pROC:roc]{pROC::roc()}} when selecting the
+Youden-optimal threshold for continuous markers (\code{"auto"} by default,
+matching prior behavior).}
 }
 \value{
-A tibble with one row: the threshold that was used, sample size,
-number of events, group sizes, the odds ratio with a Wald confidence
-interval, and the Wald p-value.
+A tibble with one row: the threshold that was used, the ROC
+direction (\code{NA} when \code{cutoff} is supplied or \code{x} is already binary),
+sample size, number of events, group sizes, the odds ratio with a Wald
+confidence interval, and the Wald p-value.
 }
 \description{
 Binarises a marker and reports the odds ratio for the event in the high
 group relative to the low group. Continuous markers are split at the
 Youden-optimal ROC threshold unless \code{cutoff} is supplied; two-level
-markers and factors are used as they are.
+markers and factors are used as they are. By contract, the high group is
+always \code{x > cutoff} (so a protective marker yields \code{OR < 1} even when
+\code{pROC::roc()} picks \code{direction = ">"} to locate its optimal cut point).
 }
 \examples{
 set.seed(1)

@@ -25,12 +25,12 @@ A tibble with one row: the optimal \code{cutoff}, the Youden index
 positive rate (\code{fp}) at that cut point, and the number of observations.
 }
 \description{
-Estimates Kaplan-Meier survival above and below each candidate cut point
-of a marker at \code{predict_time} and returns the cut point that maximises the
-Youden index (sensitivity + specificity - 1), the same criterion that the
-long-unmaintained \code{survivalROC} package uses, computed here directly from
-\code{\link[survival:survfit]{survival::survfit()}}. Candidates are drawn from a quantile grid to keep
-the computation bounded.
+Estimates Kaplan-Meier survival at \code{predict_time} overall and above each
+candidate cut point of a marker, converts those estimates via Bayes' theorem
+(Heagerty et al., 2000) into time-dependent sensitivity (TPR) and false
+positive rate (FPR), and returns the cut point that maximises the Youden
+index (\code{tp - fp}), computed directly from \code{\link[survival:survfit]{survival::survfit()}}.
+Candidates are drawn from a quantile grid to keep the computation bounded.
 }
 \examples{
 set.seed(1)
