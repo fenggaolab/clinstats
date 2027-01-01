@@ -1,10 +1,10 @@
 # Survival cut point optimising the Youden index
 
-Estimates Kaplan-Meier survival above and below each candidate cut point
-of a marker at `predict_time` and returns the cut point that maximises
-the Youden index (sensitivity + specificity - 1), the same criterion
-that the long-unmaintained `survivalROC` package uses, computed here
-directly from
+Estimates Kaplan-Meier survival at `predict_time` overall and above each
+candidate cut point of a marker, converts those estimates via Bayes'
+theorem (Heagerty et al., 2000) into time-dependent sensitivity (TPR)
+and false positive rate (FPR), and returns the cut point that maximises
+the Youden index (`tp - fp`), computed directly from
 [`survival::survfit()`](https://rdrr.io/pkg/survival/man/survfit.html).
 Candidates are drawn from a quantile grid to keep the computation
 bounded.
@@ -55,5 +55,5 @@ survival_cutoff(time, event, marker, predict_time = 1)
 #> # A tibble: 1 × 7
 #>   cutoff youden    tp    fp predict_time     n n_event
 #>    <dbl>  <dbl> <dbl> <dbl>        <dbl> <int>   <int>
-#> 1   2.37  0.579     1 0.421            1   100      68
+#> 1  -1.47 0.0326 0.979 0.946            1   100      68
 ```

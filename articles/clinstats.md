@@ -105,10 +105,11 @@ roc_summary(marker, clin_crc$rfs.event)
 #> 1  1698     574 0.514        0.485        0.542 >             0.143       0.493
 #> # ℹ 4 more variables: specificity <dbl>, ppv <dbl>, npv <dbl>, accuracy <dbl>
 odds_ratio(marker, clin_crc$rfs.event)
-#> # A tibble: 1 × 9
-#>   cutoff     n n_event n_high n_low odds_ratio ci_lower ci_upper p_value
-#>    <dbl> <int>   <int>  <int> <int>      <dbl>    <dbl>    <dbl>   <dbl>
-#> 1  0.143  1698     574    913   785      0.830    0.678     1.02  0.0697
+#> # A tibble: 1 × 10
+#>   cutoff direction     n n_event n_high n_low odds_ratio ci_lower ci_upper
+#>    <dbl> <chr>     <int>   <int>  <int> <int>      <dbl>    <dbl>    <dbl>
+#> 1  0.143 >          1698     574    913   785      0.830    0.678     1.02
+#> # ℹ 1 more variable: p_value <dbl>
 ```
 
 For a survival endpoint,
@@ -125,9 +126,9 @@ survival_cutoff(
   predict_time = 3
 )
 #> # A tibble: 1 × 7
-#>   cutoff  youden     tp     fp predict_time     n n_event
-#>    <dbl>   <dbl>  <dbl>  <dbl>        <dbl> <int>   <int>
-#> 1   1.49 -0.0181 0.0284 0.0465            3  1640     561
+#>   cutoff  youden    tp     fp predict_time     n n_event
+#>    <dbl>   <dbl> <dbl>  <dbl>        <dbl> <int>   <int>
+#> 1   2.23 -0.0109     0 0.0109            3  1640     561
 ```
 
 ## Expression data
