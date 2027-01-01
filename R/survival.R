@@ -1,11 +1,11 @@
 #' Survival cut point optimising the Youden index
 #'
-#' Estimates Kaplan-Meier survival above and below each candidate cut point
-#' of a marker at `predict_time` and returns the cut point that maximises the
-#' Youden index (sensitivity + specificity - 1), the same criterion that the
-#' long-unmaintained `survivalROC` package uses, computed here directly from
-#' [survival::survfit()]. Candidates are drawn from a quantile grid to keep
-#' the computation bounded.
+#' Estimates Kaplan-Meier survival at `predict_time` overall and above each
+#' candidate cut point of a marker, converts those estimates via Bayes' theorem
+#' (Heagerty et al., 2000) into time-dependent sensitivity (TPR) and false
+#' positive rate (FPR), and returns the cut point that maximises the Youden
+#' index (`tp - fp`), computed directly from [survival::survfit()].
+#' Candidates are drawn from a quantile grid to keep the computation bounded.
 #'
 #' @param time Numeric follow-up times.
 #' @param event Event indicator (0/1, logical, or a two-level value).
@@ -50,13 +50,30 @@ survival_cutoff <- function(time, event, marker, predict_time,
     s <- summary(fit, times = predict_time, extend = TRUE)$surv
     if (length(s) == 0) NA_real_ else s[1]
   }
+  s_all <- km_surv(rep(TRUE, length(time)))
+  if (is.na(s_all) || s_all <= 0 || s_all >= 1) {
+    cli::cli_abort("No events or no survivors remain at {.arg predict_time}; cannot estimate time-dependent ROC.")
+  }
 
   evaluate <- vapply(candidates, function(cut) {
     high <- marker > cut
     if (all(high) || !any(high)) {
       return(c(tp = NA_real_, fp = NA_real_))
     }
-    c(tp = 1 - km_surv(high), fp = 1 - km_surv(!high))
+    p_high <- mean(high)
+    s_high <- km_surv(high)
+    if (is.na(s_high)) {
+      return(c(tp = NA_real_, fp = NA_real_))
+    }
+    # Heagerty et al. (2000) Bayes decomposition:
+    #   TPR = P(M > c | T <= t) = (1 - S(t | M > c)) * P(M > c) / (1 - S(t))
+    #   FPR = P(M > c | T >  t) = S(t | M > c)       * P(M > c) / S(t)
+    tp <- (1 - s_high) * p_high / (1 - s_all)
+    fp <- s_high * p_high / s_all
+    if (!is.finite(tp) || !is.finite(fp)) {
+      return(c(tp = NA_real_, fp = NA_real_))
+    }
+    c(tp = min(max(tp, 0), 1), fp = min(max(fp, 0), 1))
   }, numeric(2))
 
   youden <- evaluate["tp", ] - evaluate["fp", ]
@@ -65,10 +82,10 @@ survival_cutoff <- function(time, event, marker, predict_time,
     cli::cli_abort("No cut point could be evaluated at {.arg predict_time}.")
   }
   tibble::tibble(
-    cutoff = candidates[best],
-    youden = youden[best],
-    tp = evaluate["tp", best],
-    fp = evaluate["fp", best],
+    cutoff = unname(candidates[best]),
+    youden = unname(youden[best]),
+    tp = unname(evaluate["tp", best]),
+    fp = unname(evaluate["fp", best]),
     predict_time = predict_time,
     n = length(time),
     n_event = sum(event == 1)

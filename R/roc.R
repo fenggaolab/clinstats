@@ -91,7 +91,9 @@ roc_summary <- function(marker, outcome, positive = NULL,
 #' Binarises a marker and reports the odds ratio for the event in the high
 #' group relative to the low group. Continuous markers are split at the
 #' Youden-optimal ROC threshold unless `cutoff` is supplied; two-level
-#' markers and factors are used as they are.
+#' markers and factors are used as they are. By contract, the high group is
+#' always `x > cutoff` (so a protective marker yields `OR < 1` even when
+#' `pROC::roc()` picks `direction = ">"` to locate its optimal cut point).
 #'
 #' @inheritParams roc_summary
 #' @param x Marker or factor to binarise. Continuous numeric values are split
@@ -99,10 +101,14 @@ roc_summary <- function(marker, outcome, positive = NULL,
 #'   with two distinct values are used directly.
 #' @param cutoff Optional threshold supplied by the user. Values greater than
 #'   `cutoff` form the high group.
+#' @param direction Direction passed to [pROC::roc()] when selecting the
+#'   Youden-optimal threshold for continuous markers (`"auto"` by default,
+#'   matching prior behavior).
 #'
-#' @return A tibble with one row: the threshold that was used, sample size,
-#'   number of events, group sizes, the odds ratio with a Wald confidence
-#'   interval, and the Wald p-value.
+#' @return A tibble with one row: the threshold that was used, the ROC
+#'   direction (`NA` when `cutoff` is supplied or `x` is already binary),
+#'   sample size, number of events, group sizes, the odds ratio with a Wald
+#'   confidence interval, and the Wald p-value.
 #'
 #' @export
 #' @examples
@@ -111,7 +117,11 @@ roc_summary <- function(marker, outcome, positive = NULL,
 #' outcome <- rep(c(0, 1), each = 40)
 #' odds_ratio(marker, outcome)
 odds_ratio <- function(x, outcome, positive = NULL, cutoff = NULL,
-                       ci_level = 0.95) {
+                       ci_level = 0.95, direction = "auto") {
+  if (!is.numeric(ci_level) || length(ci_level) != 1L ||
+      !is.finite(ci_level) || ci_level <= 0 || ci_level >= 1) {
+    cli::cli_abort("{.arg ci_level} must be a single finite number strictly between 0 and 1.")
+  }
   if (is.logical(x)) {
     x <- as.integer(x)
   }
@@ -125,8 +135,10 @@ odds_ratio <- function(x, outcome, positive = NULL, cutoff = NULL,
   }
 
   cutoff_used <- cutoff
+  direction_used <- NA_character_
   if (is.null(cutoff) && is.numeric(x) && length(unique(x)) > 2) {
-    roc <- pROC::roc(y, x, quiet = TRUE)
+    roc <- pROC::roc(y, x, direction = direction, quiet = TRUE)
+    direction_used <- roc$direction
     cutoff_used <- as.numeric(pROC::coords(
       roc, "best",
       best.method = "youden",
@@ -163,6 +175,7 @@ odds_ratio <- function(x, outcome, positive = NULL, cutoff = NULL,
 
   tibble::tibble(
     cutoff = cutoff_used,
+    direction = direction_used,
     n = length(y),
     n_event = sum(y == 1),
     n_high = sum(group),

@@ -237,6 +237,10 @@ evaluate_model <- function(train, test, formula, positive = NULL,
   if (length(outcome) != 1) {
     cli::cli_abort("The left-hand side of {.arg formula} must be a single variable.")
   }
+  if (!is.numeric(ci_level) || length(ci_level) != 1L ||
+      !is.finite(ci_level) || ci_level <= 0 || ci_level >= 1) {
+    cli::cli_abort("{.arg ci_level} must be a single finite number strictly between 0 and 1.")
+  }
   check_columns(train, c(outcome, all.vars(formula[[3]])), arg = "train")
   check_columns(test, c(outcome, all.vars(formula[[3]])), arg = "test")
 
@@ -245,6 +249,21 @@ evaluate_model <- function(train, test, formula, positive = NULL,
   y_test <- resolve_binary_outcome(test[[outcome]], positive)
   p_train <- stats::predict(fit, newdata = train, type = "response")
   p_test <- stats::predict(fit, newdata = test, type = "response")
+
+  # Align reported cohort sizes and event counts with the exact complete cases
+  # evaluated by pROC::roc().
+  ok_train <- !is.na(y_train) & !is.na(p_train) & is.finite(p_train)
+  ok_test <- !is.na(y_test) & !is.na(p_test) & is.finite(p_test)
+  if (sum(ok_train) < 2L || length(unique(y_train[ok_train])) < 2L) {
+    cli::cli_abort("Training data must contain at least one complete observation from each outcome class.")
+  }
+  if (sum(ok_test) < 2L || length(unique(y_test[ok_test])) < 2L) {
+    cli::cli_abort("Test data must contain at least one complete observation from each outcome class.")
+  }
+  y_train <- y_train[ok_train]
+  p_train <- p_train[ok_train]
+  y_test <- y_test[ok_test]
+  p_test <- p_test[ok_test]
 
   # Predicted probabilities keep a fixed direction: a larger value means a
   # higher event probability, so an AUC below 0.5 honestly reports a model
@@ -260,10 +279,13 @@ evaluate_model <- function(train, test, formula, positive = NULL,
   ci_train <- as.numeric(pROC::ci.auc(roc_train, conf.level = ci_level))
   ci_test <- as.numeric(pROC::ci.auc(roc_test, conf.level = ci_level))
   delong <- tryCatch(
-    stats::p.adjust(
-      pROC::roc.test(roc_train, roc_test, method = "delong", paired = FALSE)$p.value,
-      method = "none"
-    ),
+    {
+      pval <- stats::p.adjust(
+        pROC::roc.test(roc_train, roc_test, method = "delong", paired = FALSE)$p.value,
+        method = "none"
+      )
+      if (length(pval) != 1L || !is.finite(pval)) NA_real_ else as.numeric(pval)
+    },
     error = function(e) NA_real_
   )
 
